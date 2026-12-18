@@ -1,0 +1,9 @@
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
+
+user bool ts_show = true;
+user int ts_posx = 1395;
+user int ts_posy = 14;
+user int ts_font = 4;
+user int ts_color = 6;

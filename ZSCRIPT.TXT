@@ -1,0 +1,66 @@
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
+
+version "4.10"
+
+class TimestampOverlayHandler : EventHandler
+{
+	override void RenderOverlay(RenderEvent e)
+	{
+		CVar showCVar = CVar.FindCVar("ts_show");
+		if (!showCVar || !showCVar.GetBool()) return;
+
+		int timestamp = SystemTime.Now();
+		string timeString = SystemTime.Format("%Y-%m-%d   %H:%M:%S", timestamp);
+		
+		string fontNames[] = 
+		{
+			"CONFONT", "INDEXFONT", "BIGFONT", "SMALLFONT", 
+			"CONSOLEFONT", "INDEXFONT_DOOM", "HUDFONT_DOOM"
+		};
+
+		string fontName = "SMALLFONT";
+		CVar fontCVar = CVar.FindCVar("ts_font");
+		if (fontCVar)
+		{
+			int fontType = fontCVar.GetInt();
+			if (fontType >= 0 && fontType < fontNames.Size())
+			{
+				fontName = fontNames[fontType];
+			}
+		}
+
+		Font fnt = Font.FindFont(fontName);
+		if (!fnt) fnt = SmallFont;
+		
+		CVar xCVar = CVar.FindCVar("ts_posx");
+		CVar yCVar = CVar.FindCVar("ts_posy");
+		CVar colorCVar = CVar.FindCVar("ts_color");
+
+		int posX = xCVar ? xCVar.GetInt() : 20;
+		int posY = yCVar ? yCVar.GetInt() : 14;
+		
+		int colorRanges[] =
+		{
+			Font.CR_UNTRANSLATED, Font.CR_RED, Font.CR_GREEN, Font.CR_GOLD,
+			Font.CR_BLUE, Font.CR_ORANGE, Font.CR_WHITE, Font.CR_YELLOW
+		};
+		
+		int colorRange = Font.CR_WHITE;
+		if (colorCVar)
+		{
+			int colorIdx = colorCVar.GetInt();
+			if (colorIdx >= 0 && colorIdx < colorRanges.Size())
+			{
+				colorRange = colorRanges[colorIdx];
+			}
+		}
+
+		Screen.DrawText(fnt, colorRange, posX, posY, timeString, DTA_CleanNoMove, true);
+	}
+}
+
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
